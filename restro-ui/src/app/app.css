@@ -1,0 +1,16 @@
+:host {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.page-shell > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}

@@ -1,0 +1,53 @@
+<main class="dashboard-shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Restro dashboard</p>
+      <h1>Session overview</h1>
+    </div>
+
+    <div class="actions">
+      <a routerLink="/login" class="link">Back to login</a>
+      <button type="button" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  @if (loading) {
+    <section class="status-panel">Loading session data...</section>
+  } @else if (error) {
+    <section class="status-panel error">{{ error }}</section>
+  } @else {
+    <section class="grid">
+      <article class="panel">
+        <h2>Account</h2>
+        <dl>
+          <div>
+            <dt>Username</dt>
+            <dd>{{ userName() }}</dd>
+          </div>
+          <div>
+            <dt>Roles</dt>
+            <dd>{{ authorities().join(', ') || 'No roles' }}</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="panel">
+        <h2>Session</h2>
+        <dl>
+          <div>
+            <dt>Session id</dt>
+            <dd>{{ sessionId() || 'Not available' }}</dd>
+          </div>
+          <div>
+            <dt>Access token</dt>
+            <dd>{{ accessToken() ? 'Stored locally' : 'Not loaded' }}</dd>
+          </div>
+          <div>
+            <dt>Refresh token</dt>
+            <dd>{{ refreshToken() ? 'Stored locally' : 'Not loaded' }}</dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+  }
+</main>
